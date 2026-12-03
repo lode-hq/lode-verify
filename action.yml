@@ -1,5 +1,5 @@
 name: Lode verify
-description: Checks this repository's integrations against Lode's source-linked facts (deprecated SDKs, affected versions, plan needs). Report only unless fail-on is set.
+description: Checks your repository's integrations against Lode's source-linked facts. Report only unless fail-on is set.
 author: Lode (trylode.io)
 branding:
   icon: check-circle
