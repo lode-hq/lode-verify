@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: lode-hq/lode-verify@v0
+      - uses: lode-hq/lode-verify@v0.1.0
         with:
           fail-on: act   # optional; leave out to report only
 ```
