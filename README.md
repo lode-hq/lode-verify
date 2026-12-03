@@ -1,6 +1,6 @@
 # Lode verify
 
-Checks the integrations in your repository against [Lode](https://trylode.io)'s source-linked facts on every push or pull request: deprecated SDKs, installed versions a known issue affects, and platform plans an integration needs. Each finding links the Lode record and its source.
+Checks the integrations in your repository against [Lode](https://trylode.io)'s source-linked facts on every pull request: deprecated SDKs, installed versions a known issue affects, and platform plans an integration needs. Each finding links the Lode record and its source.
 
 ```yaml
 name: Lode verify
@@ -19,8 +19,8 @@ jobs:
 
 | Input | Default | What it does |
 | --- | --- | --- |
-| `fail-on` | empty | `act` fails the job on a deprecated SDK, an affected installed version or a needed plan; `any` on every finding; or a comma-separated list of codes. Empty: report only. |
-| `since` | empty | A date (YYYY-MM-DD): also note Lode facts that changed since then for this project's platforms. |
+| `fail-on` | none (report only) | `act` fails the job on a deprecated SDK, an affected installed version or a needed plan; `any` on every finding; or a comma-separated list of codes. Empty: report only. |
+| `since` | none | A date (YYYY-MM-DD): also note Lode facts that changed since then for this project's platforms. |
 | `working-directory` | `.` | Folder to check. |
 
 The result goes to the job log and the job summary. If Lode can't be reached, the job passes.
