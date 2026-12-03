@@ -1,0 +1,29 @@
+name: Lode verify
+description: Checks this repository's integrations against Lode's source-linked facts (deprecated SDKs, affected versions, plan needs). Report only unless fail-on is set.
+author: Lode (trylode.io)
+branding:
+  icon: check-circle
+  color: gray-dark
+inputs:
+  fail-on:
+    description: "Findings that fail the job: act (deprecated SDK, installed version affected, plan needed), any, or a comma-separated list of codes. Empty (default): report only, never fails."
+    required: false
+    default: ""
+  since:
+    description: "Optional date (YYYY-MM-DD): also note Lode facts that changed since then for this project's platforms."
+    required: false
+    default: ""
+  working-directory:
+    description: Folder to check, relative to the repository root.
+    required: false
+    default: "."
+runs:
+  using: composite
+  steps:
+    - name: Lode verify
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_SINCE: ${{ inputs.since }}
+      run: node "$GITHUB_ACTION_PATH/action/run.mjs"
